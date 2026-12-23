@@ -2669,21 +2669,8 @@ html,body{min-height:100%;background:#070B1C}
     auth.signOut();
   });
 
-  // ---- Community Chat nav link: same sign-in gate as Start, before navigating away ----
-  if (navCommunityLink) {
-    navCommunityLink.addEventListener('click', async (e) => {
-      e.preventDefault();
-      if (!authReady) await authReadyPromise;
-      if (myUid && myUser && !myUser.isAnonymous) {
-        window.location.href = '/community';
-        return;
-      }
-      pendingCommunityRedirect = true;
-      document.getElementById('vcAuthTitle').textContent = 'Sign in to join Community Chat';
-      document.getElementById('vcAuthSubtitle').textContent = 'Create a free account with Google to join the community conversation.';
-      openAuthOverlay();
-    });
-  }
+  // Community Chat is open to visitors; the community pages create a guest session automatically.
+  if (navCommunityLink) navCommunityLink.addEventListener('click', () => {});
 
   // Waits until we know the auth state, then makes sure a *real* (non-anonymous)
   // Google account is signed in before letting them into matching/calling —
