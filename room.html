@@ -970,7 +970,7 @@
     logWelcome.style.marginBottom = '4px';
     logEmpty.style.display = 'none';
 
-    const senderKey = m.sender || m.senderName || 'unknown';
+    const senderKey = m.isAI ? 'friendhub-ai' : (m.sender || m.senderName || 'unknown');
     const now = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate() : new Date();
     const hasImage = !!m.imageUrl;
     // Don't group an image message into a text-only group visually — keep
@@ -984,7 +984,7 @@
       bodyEl = lastGroup.bodyEl;
     } else {
       groupEl = document.createElement('div');
-      groupEl.className = 'rgroup first-in-group' + (mine ? ' mine' : '');
+      groupEl.className = 'rgroup first-in-group' + (mine ? ' mine' : '') + (m.isAI ? ' ai-message' : '');
 
       const avWrap = document.createElement('div');
       avWrap.className = 'gav';
@@ -1099,7 +1099,7 @@
         if (change.type === 'added') {
           const m = change.doc.data();
           if (!m.createdAt) m.createdAt = { toDate: () => new Date() }; // local echo — show now, real timestamp lands on the next snapshot
-          addMessageEl(m, m.sender === myUser.uid, change.doc.id);
+          addMessageEl(m, m.isAI ? false : m.sender === myUser.uid, change.doc.id);
         } else if (change.type === 'removed') {
           removeMessageEl(change.doc.id);
         }
@@ -1293,7 +1293,17 @@
     if (sentPreviewUrl) URL.revokeObjectURL(sentPreviewUrl);
     updateSendBtnState();
 
-    db.collection('communityRooms').doc(topic).collection('messages').add(payload).catch((err) => {
+    db.collection('communityRooms').doc(topic).collection('messages').add(payload).then(async (sentDoc) => {
+      if (text && /@friendhub\s*ai/i.test(text) && typeof window.friendHubAIReply === 'function') {
+        try {
+          const reply = await window.friendHubAIReply(topic, text, myUser.displayName || myUser.email || 'A community member');
+          if (reply) await db.collection('communityRooms').doc(topic).collection('messages').add({
+            sender: myUser.uid, senderName: 'FriendHub AI · BOT', senderPhoto: null, isAI: true,
+            replyTo: sentDoc.id, text: reply, createdAt: FieldValue.serverTimestamp()
+          });
+        } catch (aiError) { console.error('FriendHub AI reply failed:', aiError); }
+      }
+    }).catch((err) => {
       console.error('send failed:', err);
       input.value = text; // restore so they don't lose what they typed
       updateSendBtnState();
@@ -1623,6 +1633,16 @@
     }
   });
 })();
+</script>
+
+
+<script type="module">
+import { askFriendHubAI } from "./friendhub-ai.js";
+window.friendHubAIReply = async (topic, userMessage, userName) => {
+  const contextSnap = await window.firebase.firestore().collection("communityRooms").doc(topic).collection("messages").orderBy("createdAt","desc").limit(12).get();
+  const context = contextSnap.docs.map(doc => doc.data()).reverse().filter(m => !m.isAI && m.text).map(m => ({ role: m.senderName === userName ? "user" : "assistant", text: String(m.text).slice(0,1000) }));
+  return askFriendHubAI(userMessage, context.slice(0,-1), "You are FriendHub AI, a clearly identified AI helper inside a public community room. Be friendly, useful, brief, and relevant to the room. The current room is: " + topic + ". The person who mentioned you is " + userName + ". Never claim to be human. Do not reveal or request private AI Friend conversation history.");
+};
 </script>
 
 </body>
