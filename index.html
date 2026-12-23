@@ -1539,6 +1539,26 @@
     border:1px solid rgba(255,255,255,0.12);
     border-radius:999px; padding:4px 10px;
   }
+
+/* FriendHub text-only chat redesign */
+html,body{min-height:100%;background:#070B1C}
+.vcapp{height:auto;min-height:calc(100vh - 70px);max-width:none;padding:22px clamp(12px,3vw,42px) 28px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0%,rgba(42,91,173,.18),transparent 48%),#070B1C;gap:14px}
+.fh-chat-app{width:100%;max-width:1240px;margin:0 auto;display:flex;flex-direction:column;min-height:calc(100vh - 120px);font-family:Inter,sans-serif;color:#EDE7DA}
+.fh-chat-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:rgba(10,29,49,.9);border:1px solid rgba(237,231,218,.1);border-radius:18px}
+.fh-chat-brand{display:flex;align-items:center;gap:12px}.fh-chat-brand-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5E9EFF,#1E4FD8);font-size:21px}.fh-chat-brand strong{display:block;font:700 19px 'Space Grotesk',sans-serif;color:#fff}.fh-chat-brand small{display:block;margin-top:3px;color:rgba(237,231,218,.48);font-size:11px}
+.fh-chat-live{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(94,234,212,.2);border-radius:999px;color:#5EEAD4;background:rgba(94,234,212,.06);font-size:12px;font-weight:600}.fh-chat-live i{width:7px;height:7px;border-radius:50%;background:#5EEAD4}
+.fh-chat-card{flex:1;min-height:500px;margin-top:14px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(237,231,218,.12);border-radius:20px;background:linear-gradient(160deg,rgba(11,38,56,.98),rgba(8,18,36,.99));box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.fh-chat-conversation-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 22px;border-bottom:1px solid rgba(237,231,218,.1)}
+.fh-chat-person{display:flex;align-items:center;gap:12px;min-width:0}.fh-chat-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4C8DFF,#5EEAD4);color:#06162A;font-size:18px;font-weight:800}.fh-chat-person strong{display:block;color:#fff;font:600 15px 'Space Grotesk',sans-serif}.fh-chat-person small{display:block;margin-top:4px;color:rgba(237,231,218,.48);font-size:11px}
+.fh-chat-head-actions{display:flex;align-items:center;gap:9px}.fh-chat-head-actions button{border:1px solid rgba(237,231,218,.14);border-radius:9px;padding:9px 12px;background:rgba(255,255,255,.04);color:#EDE7DA;font:600 12px Inter,sans-serif;cursor:pointer}.fh-chat-head-actions .danger{color:#FF8A80;border-color:rgba(255,107,91,.25)}
+.fh-chat-messages{flex:1;min-height:320px;max-height:calc(100vh - 390px);overflow:auto;padding:26px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:15px;scroll-behavior:smooth}
+.fh-chat-empty{margin:auto;max-width:380px;text-align:center;color:rgba(237,231,218,.5)}.fh-chat-empty-icon{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(135deg,rgba(76,141,255,.18),rgba(94,234,212,.12));border:1px solid rgba(94,158,255,.2);font-size:32px}.fh-chat-empty h2{margin:0 0 9px;color:#fff;font:700 23px 'Space Grotesk',sans-serif}.fh-chat-empty p{margin:0;font-size:13px;line-height:1.7}.fh-chat-empty .hint{display:inline-block;margin-top:18px;padding:8px 12px;border-radius:999px;background:rgba(94,158,255,.08);color:#8DB8FF;font-size:11px}
+.vcapp-msg{max-width:min(72%,620px);display:flex;flex-direction:column;gap:5px;align-self:flex-start}.vcapp-msg.me{align-self:flex-end;align-items:flex-end}.vcapp-msg .who{padding:0 5px;color:rgba(237,231,218,.38);font:10px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase}.vcapp-msg .bubble{padding:12px 16px;border:1px solid rgba(237,231,218,.08);border-radius:16px 16px 16px 5px;background:rgba(237,231,218,.07);color:#F4F3F8;font:14px/1.6 Inter,sans-serif;overflow-wrap:anywhere}.vcapp-msg.me .bubble{border-color:rgba(94,158,255,.22);border-radius:16px 16px 5px 16px;background:linear-gradient(135deg,rgba(76,141,255,.25),rgba(30,79,216,.2))}.vcapp-msg.system{align-self:center;max-width:90%;text-align:center}.vcapp-msg.system .bubble{padding:7px 12px;border:1px solid rgba(94,234,212,.12);border-radius:999px;background:rgba(94,234,212,.05);color:rgba(180,220,220,.7);font:11px Inter,sans-serif}
+.fh-chat-compose{display:flex;align-items:flex-end;gap:12px;padding:17px 20px;border-top:1px solid rgba(237,231,218,.1);background:rgba(4,12,27,.45)}.fh-chat-compose input{flex:1;min-width:0;height:50px;box-sizing:border-box;padding:0 17px;border:1px solid rgba(237,231,218,.13);border-radius:13px;background:#080F20;color:#fff;font:14px Inter,sans-serif;outline:none}.fh-chat-compose input:focus{border-color:rgba(94,158,255,.65);box-shadow:0 0 0 3px rgba(76,141,255,.1)}.fh-chat-compose input::placeholder{color:rgba(237,231,218,.35)}.fh-chat-compose button{height:50px;padding:0 21px;border:0;border-radius:13px;background:linear-gradient(135deg,#5E9EFF,#2456DC);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer}.fh-chat-compose button:disabled{opacity:.45;cursor:not-allowed}
+.fh-chat-controls{display:grid;grid-template-columns:1.2fr 1fr 1fr minmax(150px,1.3fr) minmax(150px,1.1fr);gap:10px;margin-top:14px}.fh-chat-controls .vcbtn{min-width:0;padding:13px 14px;border-radius:12px;font-size:13px}.fh-chat-controls .vcselect-wrap{min-width:0}.fh-chat-controls .vcselect-btn{height:46px;box-sizing:border-box;border-radius:12px}.fh-chat-state{margin-top:12px;text-align:center;color:rgba(237,231,218,.4);font-size:11px}.fh-chat-state strong{color:#5EEAD4;font-weight:600}.fh-compat-hidden{display:none!important}
+@media(max-width:760px){.vcapp{padding:12px 10px 22px}.fh-chat-app{min-height:calc(100vh - 90px)}.fh-chat-card{min-height:560px}.fh-chat-messages{max-height:none}.fh-chat-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.fh-chat-controls .vcselect-wrap{grid-column:span 1}.fh-chat-compose{padding:12px}.fh-chat-compose button{padding:0 15px}.vcapp-msg{max-width:88%}.fh-chat-top{padding:13px 14px}}
+@media(max-width:440px){.fh-chat-live{font-size:0;padding:9px}.fh-chat-controls{grid-template-columns:1fr 1fr}.fh-chat-conversation-head{padding:13px}.fh-chat-avatar{width:38px;height:38px}}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6998786237970751" crossorigin="anonymous"></script>
 </head>
@@ -1689,178 +1709,18 @@
 </div>
 
 <div class="vcapp" id="top">
-  <div class="vcapp-video-col">
-    <div class="vcbox">
-      <div class="vcbox-logo">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="vcboxLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#5E9EFF"/>
-              <stop offset="100%" stop-color="#1E4FD8"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="100" height="100" rx="22" fill="url(#vcboxLogoGrad)"/>
-          <path d="M14,44 a22,22 0 1,1 22,26 l-7,10 l-2,-12 a22,22 0 0,1 -13,-24 z" fill="#FFFFFF"/>
-          <path d="M86,48 a22,22 0 1,0 -22,26 l7,10 l2,-12 a22,22 0 0,0 13,-24 z" fill="#5EEAD4" fill-opacity="0.88"/>
-          <path d="M79,17 l2.6,6.4 6.4,2.6 -6.4,2.6 -2.6,6.4 -2.6,-6.4 -6.4,-2.6 6.4,-2.6 z" fill="#FFB84D"/>
-        </svg>
-        <span>Friend<em>Hub</em></span>
-      </div>
-      <div class="vcbox-status blocked" id="vcStatus" style="display:none;"><span class="dot"></span> <span id="vcStatusText">CAMERA/MIC BLOCKED</span></div>
-      <button class="vcbox-leave" id="vcLeaveBtn">✕ Leave</button>
-
-      <div class="vcbox-stage">
-        <div class="vcbox-half">
-          <video id="vcLocalVideo" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover;display:none;"></video>
-          <div class="vcbox-placeholder" id="vcLocalPlaceholder">
-            <div class="vcbox-ph-icon mint">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-            </div>
-            <h3>Your Camera</h3>
-            <p>See how you appear before joining a conversation.</p>
-            <button type="button" class="vcbox-ph-btn mint" id="vcEnableCameraBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-              Enable Camera
-            </button>
-          </div>
-          <div class="vcbox-half-label">You</div>
-        </div>
-        <div class="vcbox-half">
-          <video id="vcRemoteVideo" autoplay playsinline style="width:100%;height:100%;object-fit:cover;display:none;"></video>
-          <div class="vcbox-placeholder" id="vcPlaceholder">
-            <div class="vcbox-ph-idle" id="vcPhIdle">
-              <div class="vcbox-ph-icon violet">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <h3>Ready to Connect?</h3>
-              <p>Meet new people from around the world through random conversations.</p>
-              <button type="button" class="vcbox-ph-btn violet" id="vcPressStartBtn">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1.5v11l10-5.5z"/></svg>
-                Press Start
-              </button>
-              <div class="vcbox-ph-wait">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Average wait: 5–20 seconds
-              </div>
-            </div>
-            <div class="vcbox-ph-searching" id="vcPhSearching" style="display:none;">
-              <div class="vcbox-glass-wrap spin">
-                <svg class="vcbox-glass" width="44" height="44" viewBox="0 0 44 44" fill="none">
-                  <circle cx="19" cy="19" r="13" stroke="#ffffff" stroke-width="3.5"/>
-                  <line x1="28.5" y1="28.5" x2="39" y2="39" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <span id="vcPlaceholderText">looking for someone to chat with…</span>
-              <button type="button" class="vcbox-ph-skip" id="vcSearchingSkipBtn">
-                Skip
-              </button>
-            </div>
-          </div>
-          <div class="vcbox-half-label">Stranger</div>
-
-          <div class="vcbox-toolbar" id="vcToolbar">
-            <button type="button" class="vcbox-toolbar-btn" id="vcFullscreenBtn" onclick="vcToggleFullscreen()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-              <span id="vcFullscreenLabel">Full Screen</span>
-            </button>
-            <button type="button" class="vcbox-toolbar-btn" id="vcSnapBtn" onclick="vcTakeSnapshot()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-              <span>Snap</span>
-            </button>
-            <button type="button" class="vcbox-toolbar-btn" id="vcSettingsBtn" onclick="vcToggleSettings()">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>Settings</span>
-            </button>
-          </div>
-
-          <div class="vcbox-settings-panel" id="vcSettingsPanel">
-            <h4>Settings</h4>
-            <div class="vcbox-settings-row">
-              <span>Mirror my video</span>
-              <button type="button" class="vcbox-toggle on" onclick="this.classList.toggle('on')"></button>
-            </div>
-            <div class="vcbox-settings-row">
-              <span>Match sound</span>
-              <button type="button" class="vcbox-toggle on" onclick="this.classList.toggle('on')"></button>
-            </div>
-            <div class="vcbox-settings-row">
-              <span>HD video</span>
-              <button type="button" class="vcbox-toggle" onclick="this.classList.toggle('on')"></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="vcapp-controls">
-      <button class="vcbtn start" id="vcStartBtn">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1.5v11l10-5.5z"/></svg>
-        Start
-      </button>
-      <button type="button" class="vcbtn stop" id="vcStopBtn">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><rect x="1" y="1" width="11" height="11" rx="1.5"/></svg>
-        Stop
-      </button>
-      <button type="button" class="vcbtn skip" id="vcSkipBtn" disabled>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/>
-        </svg>
-        Skip
-      </button>
-      <div class="vcselect-wrap">
-        <span class="vcselect-icon" id="vcHeaderCountryIcon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/></svg>
-        </span>
-        <button type="button" class="vcselect-btn" id="vcHeaderCountryBtn" aria-haspopup="dialog" aria-label="Match by country" onclick="openCountryModal('header')" style="padding-left:40px;">Any country</button>
-      </div>
-      <div class="vcselect-wrap vcgender-wrap" id="vcGenderWrap">
-        <span class="vcselect-icon" aria-hidden="true" id="vcGenderIcon" style="color:#5E9EFF;">🙂</span>
-        <button type="button" class="vcselect-btn" id="vcGenderBtn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleGenderPanel()" style="padding-left:40px;">
-          <span id="vcGenderLabel">I am…</span>
-        </button>
-        <div class="vcgender-panel" id="vcGenderPanel" role="listbox" aria-label="I am">
-          <div class="vcgender-item selected" data-value="" role="option" aria-selected="true" onclick="selectGender(this)">
-            <span class="vcgender-item-icon">🙂</span>
-            <span class="vcgender-item-label">I am…</span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <div class="vcgender-item" data-value="Male" role="option" aria-selected="false" onclick="selectGender(this)">
-            <span class="vcgender-item-icon">👨</span>
-            <span class="vcgender-item-label">Male</span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <div class="vcgender-item" data-value="Female" role="option" aria-selected="false" onclick="selectGender(this)">
-            <span class="vcgender-item-icon">👩</span>
-            <span class="vcgender-item-label">Female</span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <div class="vcgender-item" data-value="Couple" role="option" aria-selected="false" onclick="selectGender(this)">
-            <span class="vcgender-item-icon">👫</span>
-            <span class="vcgender-item-label">Couple</span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <div class="vcgender-item" data-value="Prefer not to say" role="option" aria-selected="false" onclick="selectGender(this)">
-            <span class="vcgender-item-icon">🤐</span>
-            <span class="vcgender-item-label">Prefer not to say</span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="vcapp-chat">
-    <div class="vcapp-chat-head">
-      <span>Chat</span>
-      <span class="rules" id="vcReportOpenBtn">Report</span>
-    </div>
-    <div class="vcapp-chat-log" id="vcChatLog"></div>
-    <div class="vcapp-chat-input">
-      <input type="text" id="vcChatInput" placeholder="Write a message…">
-      <button id="vcChatSendBtn">Send <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
-    </div>
-  </div>
-
+ <main class="fh-chat-app">
+  <header class="fh-chat-top"><div class="fh-chat-brand"><div class="fh-chat-brand-icon">💬</div><div><strong>FriendHub Chat</strong><small>Meet someone new. Start a conversation.</small></div></div><div class="fh-chat-live"><i></i><span><b id="vcOnlineCount">…</b> people online</span></div></header>
+  <section class="fh-chat-card" aria-label="Random text chat">
+   <div class="fh-chat-conversation-head"><div class="fh-chat-person"><div class="fh-chat-avatar" id="fhChatAvatar">?</div><div><strong id="fhChatPartner">Ready to meet someone?</strong><small id="fhChatPartnerStatus">Press Start to find a random chat partner</small></div></div><div class="fh-chat-head-actions"><button type="button" id="vcReportOpenBtn">⚑ Report</button><button type="button" class="danger" id="vcLeaveBtn">Leave</button></div></div>
+   <div class="fh-chat-messages" id="vcChatLog" aria-live="polite"><div class="fh-chat-empty" id="fhChatEmpty"><div class="fh-chat-empty-icon">🌍</div><h2>Your next conversation starts here</h2><p>Connect with a random person from around the world. No camera or microphone needed — just say hello.</p><span class="hint">Chat history is not saved</span></div></div>
+   <div class="fh-chat-compose"><input type="text" id="vcChatInput" maxlength="2000" placeholder="Write a message…" autocomplete="off" aria-label="Write a message" disabled><button type="button" id="vcChatSendBtn" disabled>Send&nbsp; ↗</button></div>
+  </section>
+  <div class="fh-chat-controls"><button type="button" class="vcbtn start" id="vcStartBtn">▶&nbsp; Start chatting</button><button type="button" class="vcbtn stop" id="vcStopBtn" disabled>■&nbsp; Stop</button><button type="button" class="vcbtn skip" id="vcSkipBtn" disabled>↪&nbsp; Next person</button><div class="vcselect-wrap"><span class="vcselect-icon" id="vcHeaderCountryIcon">🌐</span><button type="button" class="vcselect-btn" id="vcHeaderCountryBtn" onclick="openCountryModal('header')">Any country</button></div>
+   <div class="vcselect-wrap vcgender-wrap" id="vcGenderWrap"><span class="vcselect-icon" id="vcGenderIcon">🙂</span><button type="button" class="vcselect-btn" id="vcGenderBtn" onclick="toggleGenderPanel()"><span id="vcGenderLabel">I am…</span></button><div class="vcgender-panel" id="vcGenderPanel" role="listbox"><div class="vcgender-item selected" data-value="" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">🙂</span><span class="vcgender-item-label">I am…</span></div><div class="vcgender-item" data-value="Male" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">👨</span><span class="vcgender-item-label">Male</span></div><div class="vcgender-item" data-value="Female" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">👩</span><span class="vcgender-item-label">Female</span></div><div class="vcgender-item" data-value="Couple" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">👫</span><span class="vcgender-item-label">Couple</span></div><div class="vcgender-item" data-value="Prefer not to say" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">🤐</span><span class="vcgender-item-label">Prefer not to say</span></div></div></div>
+  </div><div class="fh-chat-state" id="fhChatState">Choose a country if you like, then <strong>Start chatting</strong>.</div>
+ </main>
+ <div class="fh-compat-hidden"><div class="vcbox"><div class="vcbox-stage"><video id="vcLocalVideo"></video><video id="vcRemoteVideo"></video><div id="vcPlaceholder"><div id="vcPhIdle"></div><div id="vcPhSearching"></div></div><div id="vcLocalPlaceholder"></div><button id="vcEnableCameraBtn" type="button"></button><button id="vcPressStartBtn" type="button"></button><div id="vcToolbar"></div><span id="vcFullscreenLabel"></span><button id="vcSnapBtn"></button><button id="vcSettingsBtn"></button><div id="vcSettingsPanel"></div><div id="vcStatus"><span id="vcStatusText"></span></div></div></div></div>
   <!-- ============= All countries modal (checkbox grid, alphabetical, no flags) ============= -->
   <div class="vc-country-overlay" id="vcCountryOverlay" onclick="closeCountryModal(event)">
     <div class="vc-country-modal" role="dialog" aria-modal="true" aria-label="All countries">
@@ -1881,7 +1741,7 @@
       </div>
 
       <div class="vc-report-body">
-        <p class="vc-report-sub">Tell us what happened. This ends the current call and sends a report to our moderation team.</p>
+        <p class="vc-report-sub">Tell us what happened. This ends the current chat and sends a report to our moderation team.</p>
 
         <div class="vc-report-reasons" id="vcReportReasons">
           <label class="vc-report-reason">
@@ -3038,106 +2898,33 @@
   // ---- start button: get camera/mic, mark presence, join the waiting pool ----
   startBtn.addEventListener('click', async () => {
     if (inCall || matching || endingCall) return;
-
     const mySession = ++sessionToken;
     startBtn.disabled = true;
     updateCallButtons();
-
-    if (!localStream) {
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        if (!isSessionActive(mySession)) return;
-
-        localVideo.srcObject = localStream;
-        localVideo.style.display = 'block';
-        localPlaceholder.style.display = 'none';
-        setStatus('CAMERA/MIC READY', false);
-      } catch (err) {
-        if (isSessionActive(mySession)) {
-          setStatus('CAMERA/MIC BLOCKED', true);
-          startBtn.disabled = false;
-          updateCallButtons();
-        }
-        console.error('getUserMedia failed:', err);
-        return;
-      }
-    }
-
-    try {
-      await ensureAnyAuth();
-      if (!isSessionActive(mySession) || !myUid) return;
-    } catch (err) {
-      if (isSessionActive(mySession)) {
-        startBtn.disabled = false;
-        updateCallButtons();
-      }
-      console.error('[FriendHub] anonymous auth is not ready:', err);
-      return;
-    }
-
-    if (!isSessionActive(mySession)) return;
-
-    setPlaceholder('searching', 'finding someone for you…');
+    try { await ensureAnyAuth(); if (!isSessionActive(mySession) || !myUid) return; }
+    catch (err) { if (isSessionActive(mySession)) { startBtn.disabled=false; updateCallButtons(); } console.error('[FriendHub] auth not ready:',err); return; }
     matching = true;
+    const empty=document.getElementById('fhChatEmpty');
+    if(empty) empty.innerHTML='<div class="fh-chat-empty-icon">🔎</div><h2>Finding your chat partner…</h2><p>We are looking for someone who is ready to talk.</p>';
+    const state=document.getElementById('fhChatState'); if(state) state.textContent='Searching for an available person…';
     updateCallButtons();
     await touchPresence('waiting');
-
-    if (!isSessionActive(mySession)) return;
-
-    try {
-      await db.collection('waitingPool').doc(myUid).set({
-        createdAt: Date.now()
+    if(!isSessionActive(mySession)) return;
+    try { await db.collection('waitingPool').doc(myUid).set({createdAt:Date.now()}); }
+    catch(err){ console.error('[FriendHub] waiting pool write failed:',err); if(isSessionActive(mySession)){matching=false;startBtn.disabled=false;updateCallButtons();} return; }
+    if(!isSessionActive(mySession)){db.collection('waitingPool').doc(myUid).delete().catch(()=>{});return;}
+    tryMatch(mySession).catch(err=>console.error('[FriendHub] initial match failed:',err));
+    unsubIncomingCalls=db.collection('calls').where('participants','array-contains',myUid).where('status','==','active').onSnapshot(snap=>{
+      if(!isSessionActive(mySession)) return;
+      snap.docChanges().forEach(change=>{
+        if(change.type!=='added'||inCall||!matching||!isSessionActive(mySession)) return;
+        const data=change.doc.data(), isCaller=data.caller===myUid;
+        enterCall(change.doc.id,isCaller?'caller':'callee',isCaller?data.callee:data.caller,mySession).catch(err=>console.error('[FriendHub] chat entry failed:',err));
       });
-    } catch (err) {
-      console.error('[FriendHub] waiting pool write failed:', err);
-      if (isSessionActive(mySession)) {
-        matching = false;
-        startBtn.disabled = false;
-        setPlaceholder('idle');
-        updateCallButtons();
-      }
-      return;
-    }
-
-    if (!isSessionActive(mySession)) {
-      db.collection('waitingPool').doc(myUid).delete().catch(() => {});
-      return;
-    }
-
-    // Start matching immediately. The waitingPool listener below is only a
-    // backup trigger; it should not be responsible for the first match.
-    tryMatch(mySession).catch((err) =>
-      console.error('[FriendHub] initial match failed:', err)
-    );
-
-    // Someone else may match this user. Ignore any callback belonging to an
-    // older Start cycle after Stop/Skip has been pressed.
-    unsubIncomingCalls = db.collection('calls')
-      .where('participants', 'array-contains', myUid)
-      .where('status', '==', 'active')
-      .onSnapshot((snap) => {
-        if (!isSessionActive(mySession)) return;
-
-        snap.docChanges().forEach((change) => {
-          if (change.type !== 'added' || inCall || !matching || !isSessionActive(mySession)) return;
-          const data = change.doc.data();
-          const isCaller = data.caller === myUid;
-          enterCall(
-            change.doc.id,
-            isCaller ? 'caller' : 'callee',
-            isCaller ? data.callee : data.caller,
-            mySession
-          ).catch((err) => console.error('[FriendHub] enterCall failed:', err));
-        });
-      }, (err) => console.error('[FriendHub] incoming call listener failed:', err));
-
-    // Do not run overlapping match queries. One snapshot can fire several
-    // times while Firestore is updating the pool.
-    unsubWaitingPool = db.collection('waitingPool')
-      .onSnapshot(() => {
-        if (matching && !inCall && isSessionActive(mySession)) scheduleTryMatch(mySession);
-      }, (err) => console.error('[FriendHub] waiting pool listener failed:', err));
-
+    },err=>console.error('[FriendHub] incoming chat listener failed:',err));
+    unsubWaitingPool=db.collection('waitingPool').onSnapshot(()=>{
+      if(matching&&!inCall&&isSessionActive(mySession)) scheduleTryMatch(mySession);
+    },err=>console.error('[FriendHub] waiting pool listener failed:',err));
     updateCallButtons();
   });
 
@@ -3219,161 +3006,30 @@
   }
 
   async function enterCall(id, myRole, matchedUid, token = sessionToken) {
-    if (!isSessionActive(token) || inCall || !matching) return;
-
-    inCall = true;
-    matching = false;
-    callId = id;
-    role = myRole;
-    otherUid = matchedUid || null;
-
-    if (matchRetryTimer) {
-      clearTimeout(matchRetryTimer);
-      matchRetryTimer = null;
-    }
-    if (unsubWaitingPool) { unsubWaitingPool(); unsubWaitingPool = null; }
-    if (unsubIncomingCalls) { unsubIncomingCalls(); unsubIncomingCalls = null; }
-
-    db.collection('waitingPool').doc(myUid).delete().catch(() => {});
-    touchPresence('in-call');
-
-    setPlaceholder('hidden');
-    addChatMsg('system', "Connecting you to a stranger…");
-
-    pc = new RTCPeerConnection(RTC_CONFIG);
-    localStream.getTracks().forEach((track) => pc.addTrack(track, localStream));
-
-    let remoteDescriptionReady = false;
-    const pendingRemoteCandidates = [];
-
-    pc.onconnectionstatechange = () => {
-      const state = pc.connectionState;
-      console.log('[FriendHub] WebRTC connection state:', state);
-
-      if (state === 'connected') {
-        addChatMsg('system', 'Connected. Say hi!');
-      } else if (state === 'failed') {
-        addChatMsg('system', 'Connection failed. Trying another person…');
-        endCall(true).then(() => {
-          if (!endingCall) startBtn.click();
-        }).catch(() => {});
-      }
-    };
-
-    pc.oniceconnectionstatechange = () => {
-      console.log('[FriendHub] ICE state:', pc.iceConnectionState);
-    };
-
-    pc.ontrack = (event) => {
-      const stream = event.streams && event.streams[0];
-      if (!stream) return;
-      remoteVideo.srcObject = stream;
-      remoteVideo.style.display = 'block';
-      placeholder.style.display = 'none';
-    };
-
-    const callRef = db.collection('calls').doc(callId);
-    const myCandidates = callRef.collection(
-      role === 'caller' ? 'callerCandidates' : 'calleeCandidates'
-    );
-    const theirCandidates = callRef.collection(
-      role === 'caller' ? 'calleeCandidates' : 'callerCandidates'
-    );
-
-    pc.onicecandidate = (event) => {
-      if (event.candidate) {
-        myCandidates.add(event.candidate.toJSON())
-          .catch((err) => console.error('[FriendHub] ICE candidate write failed:', err));
-      }
-    };
-
-    // Always listen for the other side's candidates, but don't feed them to
-    // WebRTC until the remote SDP is installed. The old code silently dropped
-    // candidates that arrived too early.
-    unsubCandidates = theirCandidates.onSnapshot((snap) => {
-      snap.docChanges().forEach((change) => {
-        if (change.type !== 'added') return;
-        const candidate = new RTCIceCandidate(change.doc.data());
-
-        if (!remoteDescriptionReady) {
-          pendingRemoteCandidates.push(candidate);
-        } else {
-          pc.addIceCandidate(candidate).catch((err) =>
-            console.error('[FriendHub] addIceCandidate failed:', err)
-          );
-        }
+    if(!isSessionActive(token)||inCall||!matching) return;
+    inCall=true; matching=false; callId=id; role=myRole; otherUid=matchedUid||null;
+    if(matchRetryTimer){clearTimeout(matchRetryTimer);matchRetryTimer=null;}
+    if(unsubWaitingPool){unsubWaitingPool();unsubWaitingPool=null;}
+    if(unsubIncomingCalls){unsubIncomingCalls();unsubIncomingCalls=null;}
+    db.collection('waitingPool').doc(myUid).delete().catch(()=>{});
+    await touchPresence('in-chat');
+    await db.collection('calls').doc(callId).update({status:'active',activeAt:Date.now(),chatMode:'text'});
+    const empty=document.getElementById('fhChatEmpty'); if(empty) empty.remove();
+    const partner=document.getElementById('fhChatPartner');
+    const partnerStatus=document.getElementById('fhChatPartnerStatus');
+    const avatar=document.getElementById('fhChatAvatar');
+    if(partner) partner.textContent='You are chatting with a stranger';
+    if(partnerStatus) partnerStatus.textContent='Connected · Text chat';
+    if(avatar) avatar.textContent='✦';
+    chatInput.disabled=false; chatSendBtn.disabled=false;
+    const state=document.getElementById('fhChatState'); if(state) state.innerHTML='You are connected. <strong>Say hello!</strong>';
+    addChatMsg('system','You are connected. Say hello!');
+    unsubMessages=db.collection('calls').doc(callId).collection('messages').orderBy('createdAt').onSnapshot(snap=>{
+      snap.docChanges().forEach(change=>{
+        if(change.type==='added'){const m=change.doc.data();if(m.sender!==myUid)addChatMsg('Stranger',m.text,false);}
       });
-    }, (err) => console.error('[FriendHub] ICE listener failed:', err));
-
-    async function setRemoteAndFlush(description) {
-      if (!description || remoteDescriptionReady) return;
-      await pc.setRemoteDescription(new RTCSessionDescription(description));
-      remoteDescriptionReady = true;
-
-      while (pendingRemoteCandidates.length) {
-        const candidate = pendingRemoteCandidates.shift();
-        try {
-          await pc.addIceCandidate(candidate);
-        } catch (err) {
-          console.error('[FriendHub] buffered ICE candidate failed:', err);
-        }
-      }
-    }
-
-    if (role === 'caller') {
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-
-      // Only now make the call visible to the callee. This removes the
-      // old race where the callee could read the call before "offer" existed.
-      await callRef.update({
-        offer: { type: offer.type, sdp: offer.sdp },
-        status: 'active',
-        activeAt: Date.now()
-      });
-
-      unsubCallDoc = callRef.onSnapshot(async (snap) => {
-        const data = snap.data();
-        if (!data || !data.answer || remoteDescriptionReady) return;
-        try {
-          await setRemoteAndFlush(data.answer);
-        } catch (err) {
-          console.error('[FriendHub] failed to set answer:', err);
-        }
-      }, (err) => console.error('[FriendHub] call listener failed:', err));
-    } else {
-      // The caller only publishes "active" after the offer is present, so
-      // this read should contain an offer. Keep a defensive retry anyway.
-      let data = (await callRef.get()).data();
-      let attempts = 0;
-
-      while ((!data || !data.offer) && attempts < 10 && !inCall) {
-        await new Promise((resolve) => setTimeout(resolve, 100));
-        data = (await callRef.get()).data();
-        attempts++;
-      }
-
-      if (!data || !data.offer) {
-        throw new Error('offer-timeout');
-      }
-
-      await setRemoteAndFlush(data.offer);
-
-      const answer = await pc.createAnswer();
-      await pc.setLocalDescription(answer);
-      await callRef.update({
-        answer: { type: answer.type, sdp: answer.sdp }
-      });
-    }
-
-    unsubMessages = callRef.collection('messages').orderBy('createdAt').onSnapshot((snap) => {
-      snap.docChanges().forEach((change) => {
-        if (change.type === 'added') {
-          const m = change.doc.data();
-          if (m.sender !== myUid) addChatMsg('them', m.text, false);
-        }
-      });
-    }, (err) => console.error('[FriendHub] message listener failed:', err));
+    },err=>console.error('[FriendHub] message listener failed:',err));
+    updateCallButtons(); chatInput.focus();
   }
 
   chatSendBtn.addEventListener('click', sendChat);
@@ -3404,7 +3060,7 @@
   if (reportOpenBtn) {
     reportOpenBtn.addEventListener('click', () => {
       if (!inCall) {
-        addChatMsg('system', 'Start a call before reporting someone.');
+        addChatMsg('system', 'Start a chat before reporting someone.');
         return;
       }
 
@@ -3472,7 +3128,7 @@
     }
 
     if (!inCall) {
-      reportError.textContent = 'The call has already ended. Please start another call.';
+      reportError.textContent = 'The chat has already ended. Please start another chat.';
       reportError.classList.add('show');
       return;
     }
@@ -3518,7 +3174,7 @@
       addChatMsg(
         'system',
         screenshotUrl
-          ? 'Report submitted with a screenshot — thanks. Ending this call.'
+          ? 'Report submitted with a screenshot — thanks. Ending this chat.'
           : 'Report submitted — thanks. Ending this call.'
       );
 
