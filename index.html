@@ -1789,7 +1789,7 @@ html,body{min-height:100%;background:#070B1C}
     <div>
       <span class="vcinfo-eyebrow">✨ Meet. Chat. Connect.</span>
       <h1>Talk to someone new.<br>Make it a <em>real</em> conversation professionally </h1>
-      <p class="lede">This is a free random video chat platform that pairs you with someone new the moment you click Start. No profiles, no accounts to fill in — just click, get matched, and start talking.</p>
+      <p class="lede">FriendHub is a free random text chat platform that pairs you with someone new when you click Start. No camera or microphone needed — just get matched and start chatting.</p>
       <div class="vcinfo-cta-row">
         <a href="/" class="vcinfo-btn vcinfo-btn-primary">▶ Start Random Chat</a>
         <a href="#safety" class="vcinfo-btn vcinfo-btn-outline">🛡️ Safety First</a>
@@ -1968,7 +1968,7 @@ html,body{min-height:100%;background:#070B1C}
   </div>
   <div class="vcinfo-feature">
     <span class="ico c-mint">💬</span>
-    <div><h3>Video + text chat</h3><p>Talk on camera or keep it to text in the side chat — whichever you prefer.</p></div>
+    <div><h3>Random text chat</h3><p>Talk on camera or keep it to text in the side chat — whichever you prefer.</p></div>
   </div>
   <div class="vcinfo-feature">
     <span class="ico c-gold">🔒</span>
@@ -1992,8 +1992,8 @@ html,body{min-height:100%;background:#070B1C}
   <div class="vcinfo-steps">
     <div class="vcinfo-step">
       <span class="vcinfo-step-num">01</span>
-      <h3>Allow camera & mic</h3>
-      <p>Grant access when your browser prompts you, then set an optional country filter and how you'd like to be identified.</p>
+      <h3>Choose your chat filters</h3>
+      <p>Choose an optional country filter and how you'd like to be identified.</p>
     </div>
     <div class="vcinfo-step">
       <span class="vcinfo-step-num">02</span>
@@ -2002,8 +2002,8 @@ html,body{min-height:100%;background:#070B1C}
     </div>
     <div class="vcinfo-step">
       <span class="vcinfo-step-num">03</span>
-      <h3>Chat, then Stop</h3>
-      <p>Talk on video or switch to text. Click Stop any time, then Start again for a new match.</p>
+      <h3>Message, then Stop</h3>
+      <p>Send messages, then click Stop any time. Start again whenever you want a new match.</p>
     </div>
   </div>
 </section>
@@ -2032,8 +2032,8 @@ html,body{min-height:100%;background:#070B1C}
     <p>Yes. There's no cost and no sign-up — you can start chatting right away.</p>
   </div>
   <div class="vcinfo-faq-item">
-    <h3>Can I chat without turning on my camera?</h3>
-    <p>Yes, the text chat panel works independently, so you can keep your camera off if you'd rather just type.</p>
+    <h3>Do I need a camera or microphone?</h3>
+    <p>No. FriendHub is text-only, so you can chat without granting camera or microphone access.</p>
   </div>
   <div class="vcinfo-faq-item">
     <h3>Can I choose who I talk to?</h3>
@@ -2041,7 +2041,7 @@ html,body{min-height:100%;background:#070B1C}
   </div>
   <div class="vcinfo-faq-item">
     <h3>What happens if I click Stop?</h3>
-    <p>The current call ends immediately. Click Start again whenever you're ready for a new match.</p>
+    <p>The current chat ends immediately. Click Start again whenever you're ready for a new match.</p>
   </div>
 </section>
 
@@ -3238,7 +3238,17 @@ html,body{min-height:100%;background:#070B1C}
     remoteVideo.pause?.();
     remoteVideo.srcObject = null;
     setPlaceholder('idle');
-    chatLog.innerHTML = '';
+    chatLog.innerHTML = '<div class="fh-chat-empty" id="fhChatEmpty"><div class="fh-chat-empty-icon">🌍</div><h2>Your next conversation starts here</h2><p>Connect with a random person from around the world. No camera or microphone needed — just say hello.</p><span class="hint">Chat history is not saved</span></div>';
+    if (chatInput) chatInput.disabled = true;
+    if (chatSendBtn) chatSendBtn.disabled = true;
+    const partner = document.getElementById('fhChatPartner');
+    const partnerStatus = document.getElementById('fhChatPartnerStatus');
+    const avatar = document.getElementById('fhChatAvatar');
+    if (partner) partner.textContent = 'Ready to meet someone?';
+    if (partnerStatus) partnerStatus.textContent = 'Press Start to find a random chat partner';
+    if (avatar) avatar.textContent = '?';
+    const chatState = document.getElementById('fhChatState');
+    if (chatState) chatState.innerHTML = 'Choose a country if you like, then <strong>Start chatting</strong>.';
 
     if (myUid) {
       db.collection('waitingPool').doc(myUid).delete().catch(() => {});
