@@ -593,13 +593,22 @@
   const navAvatar = document.getElementById('cNavAvatar');
   const navName = document.getElementById('cNavName');
 
+  let startingGuestSession = false;
   auth.onAuthStateChanged((user) => {
-    if (user && !user.isAnonymous) {
-      navAccount.style.display = 'flex';
-      navAvatar.src = user.photoURL || ('https://ui-avatars.com/api/?background=5142C4&color=fff&name=' + encodeURIComponent(user.displayName || user.email || 'U'));
-      navName.textContent = (user.displayName || user.email || 'Account').split(' ')[0];
-    } else if (!user) {
-      window.location.href = '/';
+    if (user) {
+      if (!user.isAnonymous) {
+        navAccount.style.display = 'flex';
+        navAvatar.src = user.photoURL || ('https://ui-avatars.com/api/?background=5142C4&color=fff&name=' + encodeURIComponent(user.displayName || user.email || 'U'));
+        navName.textContent = (user.displayName || user.email || 'Account').split(' ')[0];
+      } else {
+        navAccount.style.display = 'none';
+      }
+    } else if (!startingGuestSession) {
+      startingGuestSession = true;
+      auth.signInAnonymously().catch((err) => {
+        console.error('[FriendHub] guest session could not start:', err);
+        startingGuestSession = false;
+      });
     }
   });
 
