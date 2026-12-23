@@ -36,7 +36,7 @@ export function getFriendHubModel(systemInstruction) {
   ensureAppCheck();
   const ai = getAI(app, { backend: new GoogleAIBackend() });
   return getGenerativeModel(ai, {
-    model: "gemini-3.5-flash-lite",
+    model: "gemini-4-hydrogen",
     systemInstruction,
     generationConfig: { temperature: 0.85, maxOutputTokens: 700 }
   });
