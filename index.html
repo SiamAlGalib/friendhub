@@ -1548,7 +1548,7 @@ html,body{min-height:100%;background:#070B1C}
 .fh-chat-brand{display:flex;align-items:center;gap:12px}.fh-chat-brand-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5E9EFF,#1E4FD8);font-size:21px}.fh-chat-brand strong{display:block;font:700 19px 'Space Grotesk',sans-serif;color:#fff}.fh-chat-brand small{display:block;margin-top:3px;color:rgba(237,231,218,.48);font-size:11px}
 .fh-chat-live{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(94,234,212,.2);border-radius:999px;color:#5EEAD4;background:rgba(94,234,212,.06);font-size:12px;font-weight:600}.fh-chat-live i{width:7px;height:7px;border-radius:50%;background:#5EEAD4}
 .fh-chat-card{flex:1;min-height:500px;margin-top:14px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(237,231,218,.12);border-radius:20px;background:linear-gradient(160deg,rgba(11,38,56,.98),rgba(8,18,36,.99));box-shadow:0 24px 70px rgba(0,0,0,.24)}
-.fh-chat-conversation-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 22px;border-bottom:1px solid rgba(237,231,218,.1)}
+.fh-chat-conversation-head{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:10px 16px;border-bottom:1px solid rgba(237,231,218,.08)}
 .fh-chat-person{display:flex;align-items:center;gap:12px;min-width:0}.fh-chat-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#4C8DFF,#5EEAD4);color:#06162A;font-size:18px;font-weight:800}.fh-chat-person strong{display:block;color:#fff;font:600 15px 'Space Grotesk',sans-serif}.fh-chat-person small{display:block;margin-top:4px;color:rgba(237,231,218,.48);font-size:11px}
 .fh-chat-head-actions{display:flex;align-items:center;gap:9px}.fh-chat-head-actions button{border:1px solid rgba(237,231,218,.14);border-radius:9px;padding:9px 12px;background:rgba(255,255,255,.04);color:#EDE7DA;font:600 12px Inter,sans-serif;cursor:pointer}.fh-chat-head-actions .danger{color:#FF8A80;border-color:rgba(255,107,91,.25)}
 .fh-chat-messages{flex:1;min-height:320px;max-height:calc(100vh - 390px);overflow:auto;padding:26px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:15px;scroll-behavior:smooth}
@@ -1712,7 +1712,7 @@ html,body{min-height:100%;background:#070B1C}
  <main class="fh-chat-app">
   <header class="fh-chat-top"><div class="fh-chat-brand"><div class="fh-chat-brand-icon">💬</div><div><strong>FriendHub Chat</strong><small>Meet someone new. Start a conversation.</small></div></div><div class="fh-chat-live"><i></i><span><b id="vcOnlineCount">…</b> people online</span></div></header>
   <section class="fh-chat-card" aria-label="Random text chat">
-   <div class="fh-chat-conversation-head"><div class="fh-chat-person"><div class="fh-chat-avatar" id="fhChatAvatar">?</div><div><strong id="fhChatPartner">Ready to meet someone?</strong><small id="fhChatPartnerStatus">Press Start to find a random chat partner</small></div></div><div class="fh-chat-head-actions"><button type="button" id="vcReportOpenBtn">⚑ Report</button><button type="button" class="danger" id="vcLeaveBtn">Leave</button></div></div>
+   <div class="fh-chat-conversation-head fh-chat-minimal-head"><div></div><div class="fh-chat-head-actions"><button type="button" class="danger" id="vcLeaveBtn">Leave</button></div></div>
    <div class="fh-chat-messages" id="vcChatLog" aria-live="polite"><div class="fh-chat-empty" id="fhChatEmpty"><div class="fh-chat-empty-icon">🌍</div><h2>Your next conversation starts here</h2><p>Connect with a random person from around the world. No camera or microphone needed — just say hello.</p><span class="hint">Chat history is not saved</span></div></div>
    <div class="fh-chat-compose"><input type="text" id="vcChatInput" maxlength="2000" placeholder="Write a message…" autocomplete="off" aria-label="Write a message" disabled><button type="button" id="vcChatSendBtn" disabled>Send&nbsp; ↗</button></div>
   </section>
@@ -2973,12 +2973,6 @@ html,body{min-height:100%;background:#070B1C}
     await touchPresence('in-chat');
     await db.collection('calls').doc(callId).update({status:'active',activeAt:Date.now(),chatMode:'text'});
     const empty=document.getElementById('fhChatEmpty'); if(empty) empty.remove();
-    const partner=document.getElementById('fhChatPartner');
-    const partnerStatus=document.getElementById('fhChatPartnerStatus');
-    const avatar=document.getElementById('fhChatAvatar');
-    if(partner) partner.textContent='You are chatting with a stranger';
-    if(partnerStatus) partnerStatus.textContent='Connected · Text chat';
-    if(avatar) avatar.textContent='✦';
     chatInput.disabled=false; chatSendBtn.disabled=false;
     const state=document.getElementById('fhChatState'); if(state) state.innerHTML='You are connected. <strong>Say hello!</strong>';
     addChatMsg('system','You are connected. Say hello!');
@@ -3199,12 +3193,6 @@ html,body{min-height:100%;background:#070B1C}
     chatLog.innerHTML = '<div class="fh-chat-empty" id="fhChatEmpty"><div class="fh-chat-empty-icon">🌍</div><h2>Your next conversation starts here</h2><p>Connect with a random person from around the world. No camera or microphone needed — just say hello.</p><span class="hint">Chat history is not saved</span></div>';
     if (chatInput) chatInput.disabled = true;
     if (chatSendBtn) chatSendBtn.disabled = true;
-    const partner = document.getElementById('fhChatPartner');
-    const partnerStatus = document.getElementById('fhChatPartnerStatus');
-    const avatar = document.getElementById('fhChatAvatar');
-    if (partner) partner.textContent = 'Ready to meet someone?';
-    if (partnerStatus) partnerStatus.textContent = 'Press Start to find a random chat partner';
-    if (avatar) avatar.textContent = '?';
     const chatState = document.getElementById('fhChatState');
     if (chatState) chatState.innerHTML = 'Press <strong>Start chatting</strong> to meet someone new.';
 
