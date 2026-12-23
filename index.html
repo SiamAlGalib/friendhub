@@ -1555,8 +1555,8 @@ html,body{min-height:100%;background:#070B1C}
 .fh-chat-empty{margin:auto;max-width:380px;text-align:center;color:rgba(237,231,218,.5)}.fh-chat-empty-icon{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(135deg,rgba(76,141,255,.18),rgba(94,234,212,.12));border:1px solid rgba(94,158,255,.2);font-size:32px}.fh-chat-empty h2{margin:0 0 9px;color:#fff;font:700 23px 'Space Grotesk',sans-serif}.fh-chat-empty p{margin:0;font-size:13px;line-height:1.7}.fh-chat-empty .hint{display:inline-block;margin-top:18px;padding:8px 12px;border-radius:999px;background:rgba(94,158,255,.08);color:#8DB8FF;font-size:11px}
 .vcapp-msg{max-width:min(72%,620px);display:flex;flex-direction:column;gap:5px;align-self:flex-start}.vcapp-msg.me{align-self:flex-end;align-items:flex-end}.vcapp-msg .who{padding:0 5px;color:rgba(237,231,218,.38);font:10px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase}.vcapp-msg .bubble{padding:12px 16px;border:1px solid rgba(237,231,218,.08);border-radius:16px 16px 16px 5px;background:rgba(237,231,218,.07);color:#F4F3F8;font:14px/1.6 Inter,sans-serif;overflow-wrap:anywhere}.vcapp-msg.me .bubble{border-color:rgba(94,158,255,.22);border-radius:16px 16px 5px 16px;background:linear-gradient(135deg,rgba(76,141,255,.25),rgba(30,79,216,.2))}.vcapp-msg.system{align-self:center;max-width:90%;text-align:center}.vcapp-msg.system .bubble{padding:7px 12px;border:1px solid rgba(94,234,212,.12);border-radius:999px;background:rgba(94,234,212,.05);color:rgba(180,220,220,.7);font:11px Inter,sans-serif}
 .fh-chat-compose{display:flex;align-items:flex-end;gap:12px;padding:17px 20px;border-top:1px solid rgba(237,231,218,.1);background:rgba(4,12,27,.45)}.fh-chat-compose input{flex:1;min-width:0;height:50px;box-sizing:border-box;padding:0 17px;border:1px solid rgba(237,231,218,.13);border-radius:13px;background:#080F20;color:#fff;font:14px Inter,sans-serif;outline:none}.fh-chat-compose input:focus{border-color:rgba(94,158,255,.65);box-shadow:0 0 0 3px rgba(76,141,255,.1)}.fh-chat-compose input::placeholder{color:rgba(237,231,218,.35)}.fh-chat-compose button{height:50px;padding:0 21px;border:0;border-radius:13px;background:linear-gradient(135deg,#5E9EFF,#2456DC);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer}.fh-chat-compose button:disabled{opacity:.45;cursor:not-allowed}
-.fh-chat-controls{display:grid;grid-template-columns:1.2fr 1fr 1fr minmax(150px,1.3fr) minmax(150px,1.1fr);gap:10px;margin-top:14px}.fh-chat-controls .vcbtn{min-width:0;padding:13px 14px;border-radius:12px;font-size:13px}.fh-chat-controls .vcselect-wrap{min-width:0}.fh-chat-controls .vcselect-btn{height:46px;box-sizing:border-box;border-radius:12px}.fh-chat-state{margin-top:12px;text-align:center;color:rgba(237,231,218,.4);font-size:11px}.fh-chat-state strong{color:#5EEAD4;font-weight:600}.fh-compat-hidden{display:none!important}
-@media(max-width:760px){.vcapp{padding:12px 10px 22px}.fh-chat-app{min-height:calc(100vh - 90px)}.fh-chat-card{min-height:560px}.fh-chat-messages{max-height:none}.fh-chat-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.fh-chat-controls .vcselect-wrap{grid-column:span 1}.fh-chat-compose{padding:12px}.fh-chat-compose button{padding:0 15px}.vcapp-msg{max-width:88%}.fh-chat-top{padding:13px 14px}}
+.fh-chat-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;max-width:760px;width:100%;margin-left:auto;margin-right:auto}.fh-chat-controls .vcbtn{min-width:0;padding:13px 14px;border-radius:12px;font-size:13px}.fh-chat-state{margin-top:12px;text-align:center;color:rgba(237,231,218,.4);font-size:11px}.fh-chat-state strong{color:#5EEAD4;font-weight:600}.fh-compat-hidden{display:none!important}
+@media(max-width:760px){.vcapp{padding:12px 10px 22px}.fh-chat-app{min-height:calc(100vh - 90px)}.fh-chat-card{min-height:560px}.fh-chat-messages{max-height:none}.fh-chat-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.fh-chat-compose{padding:12px}.fh-chat-compose button{padding:0 15px}.vcapp-msg{max-width:88%}.fh-chat-top{padding:13px 14px}}
 @media(max-width:440px){.fh-chat-live{font-size:0;padding:9px}.fh-chat-controls{grid-template-columns:1fr 1fr}.fh-chat-conversation-head{padding:13px}.fh-chat-avatar{width:38px;height:38px}}
 
 </style>
@@ -1716,9 +1716,7 @@ html,body{min-height:100%;background:#070B1C}
    <div class="fh-chat-messages" id="vcChatLog" aria-live="polite"><div class="fh-chat-empty" id="fhChatEmpty"><div class="fh-chat-empty-icon">🌍</div><h2>Your next conversation starts here</h2><p>Connect with a random person from around the world. No camera or microphone needed — just say hello.</p><span class="hint">Chat history is not saved</span></div></div>
    <div class="fh-chat-compose"><input type="text" id="vcChatInput" maxlength="2000" placeholder="Write a message…" autocomplete="off" aria-label="Write a message" disabled><button type="button" id="vcChatSendBtn" disabled>Send&nbsp; ↗</button></div>
   </section>
-  <div class="fh-chat-controls"><button type="button" class="vcbtn start" id="vcStartBtn">▶&nbsp; Start chatting</button><button type="button" class="vcbtn stop" id="vcStopBtn" disabled>■&nbsp; Stop</button><button type="button" class="vcbtn skip" id="vcSkipBtn" disabled>↪&nbsp; Next person</button><div class="vcselect-wrap"><span class="vcselect-icon" id="vcHeaderCountryIcon">🌐</span><button type="button" class="vcselect-btn" id="vcHeaderCountryBtn" onclick="openCountryModal('header')">Any country</button></div>
-   <div class="vcselect-wrap vcgender-wrap" id="vcGenderWrap"><span class="vcselect-icon" id="vcGenderIcon">🙂</span><button type="button" class="vcselect-btn" id="vcGenderBtn" onclick="toggleGenderPanel()"><span id="vcGenderLabel">I am…</span></button><div class="vcgender-panel" id="vcGenderPanel" role="listbox"><div class="vcgender-item selected" data-value="" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">🙂</span><span class="vcgender-item-label">I am…</span></div><div class="vcgender-item" data-value="Male" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">👨</span><span class="vcgender-item-label">Male</span></div><div class="vcgender-item" data-value="Female" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">👩</span><span class="vcgender-item-label">Female</span></div><div class="vcgender-item" data-value="Couple" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">👫</span><span class="vcgender-item-label">Couple</span></div><div class="vcgender-item" data-value="Prefer not to say" role="option" onclick="selectGender(this)"><span class="vcgender-item-icon">🤐</span><span class="vcgender-item-label">Prefer not to say</span></div></div></div>
-  </div><div class="fh-chat-state" id="fhChatState">Choose a country if you like, then <strong>Start chatting</strong>.</div>
+  <div class="fh-chat-controls"><button type="button" class="vcbtn start" id="vcStartBtn">▶&nbsp; Start chatting</button><button type="button" class="vcbtn stop" id="vcStopBtn" disabled>■&nbsp; Stop</button><button type="button" class="vcbtn skip" id="vcSkipBtn" disabled>↪&nbsp; Next person</button></div><div class="fh-chat-state" id="fhChatState">Press <strong>Start chatting</strong> to meet someone new.</div>
  </main>
  <div class="fh-compat-hidden"><div class="vcbox"><div class="vcbox-stage"><video id="vcLocalVideo"></video><video id="vcRemoteVideo"></video><div id="vcPlaceholder"><div id="vcPhIdle"></div><div id="vcPhSearching"></div></div><div id="vcLocalPlaceholder"></div><button id="vcEnableCameraBtn" type="button"></button><button id="vcPressStartBtn" type="button"></button><div id="vcToolbar"></div><span id="vcFullscreenLabel"></span><button id="vcSnapBtn"></button><button id="vcSettingsBtn"></button><div id="vcSettingsPanel"></div><div id="vcStatus"><span id="vcStatusText"></span></div></div></div></div>
   <!-- ============= All countries modal (checkbox grid, alphabetical, no flags) ============= -->
@@ -2256,47 +2254,7 @@ html,body{min-height:100%;background:#070B1C}
     if (reportOverlay && reportOverlay.classList.contains('active') && e.key === 'Escape') closeReportModal();
   });
 
-  // ---- custom "I am" gender dropdown ----
-  let vcGenderValue = '';
-  const vcGenderWrap = document.getElementById('vcGenderWrap');
-  const vcGenderPanel = document.getElementById('vcGenderPanel');
-  const vcGenderBtn = document.getElementById('vcGenderBtn');
-
-  window.toggleGenderPanel = function(){
-    const isOpen = vcGenderWrap.classList.toggle('open');
-    vcGenderPanel.classList.toggle('open', isOpen);
-    vcGenderBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  };
-
-  window.selectGender = function(el){
-    vcGenderValue = el.dataset.value || '';
-    document.getElementById('vcGenderLabel').textContent = el.querySelector('.vcgender-item-label').textContent;
-    document.getElementById('vcGenderIcon').innerHTML = el.querySelector('.vcgender-item-icon').innerHTML;
-    Array.from(vcGenderPanel.children).forEach(item => {
-      const isSelected = item === el;
-      item.classList.toggle('selected', isSelected);
-      item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-    });
-    vcGenderWrap.classList.remove('open');
-    vcGenderPanel.classList.remove('open');
-    vcGenderBtn.setAttribute('aria-expanded', 'false');
-  };
-
-  document.addEventListener('click', (e) => {
-    if (vcGenderWrap && vcGenderWrap.classList.contains('open') && !vcGenderWrap.contains(e.target)) {
-      vcGenderWrap.classList.remove('open');
-      vcGenderPanel.classList.remove('open');
-      vcGenderBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && vcGenderWrap && vcGenderWrap.classList.contains('open')) {
-      vcGenderWrap.classList.remove('open');
-      vcGenderPanel.classList.remove('open');
-      vcGenderBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
+  // Gender filter UI is intentionally removed; matching uses default preferences.
 })();
 </script>
 
@@ -3248,7 +3206,7 @@ html,body{min-height:100%;background:#070B1C}
     if (partnerStatus) partnerStatus.textContent = 'Press Start to find a random chat partner';
     if (avatar) avatar.textContent = '?';
     const chatState = document.getElementById('fhChatState');
-    if (chatState) chatState.innerHTML = 'Choose a country if you like, then <strong>Start chatting</strong>.';
+    if (chatState) chatState.innerHTML = 'Press <strong>Start chatting</strong> to meet someone new.';
 
     if (myUid) {
       db.collection('waitingPool').doc(myUid).delete().catch(() => {});
