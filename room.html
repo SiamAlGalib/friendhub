@@ -926,20 +926,26 @@
   // Pending attachment state.
   let pendingUpload = null; // { file, previewUrl, downloadUrl, uploading }
 
+  let startingGuestSession = false;
   auth.onAuthStateChanged((user) => {
-    if (user && !user.isAnonymous) {
+    if (user) {
       myUser = user;
-      navAccount.style.display = 'flex';
-      navAvatar.src = user.photoURL || ('https://ui-avatars.com/api/?background=5142C4&color=fff&name=' + encodeURIComponent(user.displayName || user.email || 'U'));
-      navName.textContent = (user.displayName || user.email || 'Account').split(' ')[0];
+      if (!user.isAnonymous) {
+        navAccount.style.display = 'flex';
+        navAvatar.src = user.photoURL || ('https://ui-avatars.com/api/?background=5142C4&color=fff&name=' + encodeURIComponent(user.displayName || user.email || 'U'));
+        navName.textContent = (user.displayName || user.email || 'Account').split(' ')[0];
+      } else {
+        navAccount.style.display = 'none';
+      }
       input.disabled = false;
       updateSendBtnState();
       startRoom();
-    } else {
-      // Anonymous or fully signed out — chat rooms are a gated action, same
-      // as Start on the main page, so bounce to home where the sign-in
-      // overlay lives rather than duplicating that flow here.
-      window.location.href = '/?signin=1&next=' + encodeURIComponent(window.location.pathname + window.location.search);
+    } else if (!startingGuestSession) {
+      startingGuestSession = true;
+      auth.signInAnonymously().catch((err) => {
+        console.error('[FriendHub] guest session could not start:', err);
+        startingGuestSession = false;
+      });
     }
   });
 
