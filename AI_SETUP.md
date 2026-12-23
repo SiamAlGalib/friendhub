@@ -22,7 +22,7 @@ The AI Friend conversation is stored in the visitor's browser under `friendhub.a
 
 ## Community mention
 
-In a room, a user can mention `@FriendHub AI`. The browser that sent that message requests a reply and posts the reply into the room with `isAI: true` and the visible name `FriendHub AI · BOT`. Other visitors see it through the existing Firestore message listener. The AI does not read private AI Friend memory.
+In a room, a user can mention `@FriendHub AI`. The browser that sent that message requests a reply and posts the reply into the room with the visible name `FriendHub AI · BOT`. The bot reuses the requesting user's authenticated UID so it remains compatible with rules that only allow a user to write their own messages. Other visitors see it through the existing Firestore message listener. The AI does not read private AI Friend memory.
 
 ## Important production checks
 
