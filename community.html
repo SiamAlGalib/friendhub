@@ -139,6 +139,15 @@
     .cmerch-img{ max-width:100%; margin:0; align-self:center; }
   }
 
+
+  .tw-feature{max-width:1180px;margin:0 auto 34px;padding:0 6vw}
+  .tw-feature-card{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;overflow:hidden;border:1px solid rgba(156,140,251,.32);border-radius:20px;background:linear-gradient(120deg,rgba(81,66,196,.22),rgba(255,255,255,.035));padding:18px}
+  .tw-feature-copy{padding:14px 12px 14px 18px}.tw-feature-kicker{display:inline-block;color:#FFB84D;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+  .tw-feature-copy h2{font-size:clamp(22px,3vw,32px);color:#fff;line-height:1.12}.tw-feature-copy p{color:var(--ink-soft);font-size:14px;line-height:1.65;margin:12px 0 18px;max-width:520px}
+  .tw-feature-link{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:linear-gradient(135deg,#9C8CFB,#5142C4);color:#fff;font-weight:700;font-size:13px}
+  .tw-feature-art{display:block;width:100%;border-radius:14px;overflow:hidden}.tw-feature-art img{display:block;width:100%;height:auto}
+  @media(max-width:700px){.tw-feature-card{grid-template-columns:1fr;padding:14px}.tw-feature-copy{padding:8px 6px 0}}
+
   /* ---------- grid ---------- */
   .cgrid-wrap{ padding:8px 6vw 100px; max-width:1180px; margin:0 auto; }
   .cgrid{
@@ -266,6 +275,19 @@
     </div>
   </a>
 </div>
+
+
+<section class="tw-feature" aria-label="Featured creative platform">
+  <div class="tw-feature-card">
+    <div class="tw-feature-copy">
+      <span class="tw-feature-kicker">FriendHub community spotlight</span>
+      <h2>Meet TemplateWing — Create More. Design Freely.</h2>
+      <p>Discover free social media story and post templates for birthdays, business promotions, weddings, seasonal moments and more. Explore creative designs and share what you make.</p>
+      <a class="tw-feature-link" href="/templatewing.html">Read the feature <span aria-hidden="true">→</span></a>
+    </div>
+    <a class="tw-feature-art" href="/templatewing.html" aria-label="View the TemplateWing feature"><img src="/assets/templatewing-spotlight.svg" alt="TemplateWing promotional artwork showing social media story template previews"></a>
+  </div>
+</section>
 
 <div class="cgrid-wrap">
   <div class="cgrid" id="cGrid"></div>
